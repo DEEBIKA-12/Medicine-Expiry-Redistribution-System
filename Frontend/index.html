@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare - Complaint Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>CampusCare</h1>
+        <p>College Complaint Management System</p>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Complaints</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <p id="pending">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Resolved</h3>
+                <p id="resolved">0</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Submit a Complaint</h2>
+
+            <form id="complaintForm">
+                <label>Student Name</label>
+                <input type="text" id="student" required>
+
+                <label>Complaint Title</label>
+                <input type="text" id="title" required>
+
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Electricity</option>
+                    <option>Water</option>
+                    <option>Wi-Fi</option>
+                    <option>Classroom</option>
+                    <option>Cleanliness</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Description</label>
+                <textarea id="description" required></textarea>
+
+                <button type="submit">Submit Complaint</button>
+            </form>
+        </section>
+
+        <section class="complaint-section">
+            <h2>Complaint Details</h2>
+
+            <div id="complaintList">
+                Loading complaints...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CampusCare | College Complaint Management System</p>
+    </footer>
+
+</body>
+</html>
