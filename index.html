@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fc">
+  <title>MediTrack | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#dashboard"><span class="brand-mark">✚</span><span>MediTrack</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="inventory"><span>▤</span> Medicine inventory <b id="navInventoryCount">0</b></button>
+        <button class="nav-link" data-view="alerts"><span>♧</span> Expiry alerts <b class="nav-alert" id="navAlertCount">0</b></button>
+        <button class="nav-link" data-view="redistribution"><span>⇄</span> Redistribution</button>
+        <button class="nav-link" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Keep stock safe</strong><p>Review expiry alerts regularly and verify every batch before taking action.</p></div>
+        <button class="nav-link logout-link" id="logoutBtn"><span>↪</span> Sign out</button>
+        <div class="profile-mini"><div class="avatar">MT</div><div><strong id="sidebarUser">Demo user</strong><small>Inventory manager</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbView">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="todayLabel"></span><button class="top-icon" id="topAlertBtn" title="View expiry alerts">♧<i id="topAlertDot"></i></button><div class="top-avatar">MT</div></div>
+      </header>
+
+      <section class="view active-view" id="view-dashboard">
+        <div class="page-heading">
+          <div><span class="eyebrow purple">INVENTORY OVERVIEW</span><h1>Good day, <span id="welcomeName">there</span> <span class="wave">✦</span></h1><p>Here’s what’s happening with your medicine stock today.</p></div>
+          <button class="btn btn-primary" data-go="inventory" data-add="true">＋ Add medicine</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card stat-purple"><div class="stat-top"><span>Total medicines</span><span class="stat-icon">▤</span></div><strong id="statTotal">0</strong><small>Medicine batches recorded</small><div class="stat-decoration">✚</div></article>
+          <article class="stat-card stat-orange"><div class="stat-top"><span>Expiring in 30 days</span><span class="stat-icon">◷</span></div><strong id="statSoon">0</strong><small>Needs prompt review</small><div class="stat-decoration">◷</div></article>
+          <article class="stat-card stat-red"><div class="stat-top"><span>Expired batches</span><span class="stat-icon">!</span></div><strong id="statExpired">0</strong><small>Quarantine / disposal review</small><div class="stat-decoration">!</div></article>
+          <article class="stat-card stat-teal"><div class="stat-top"><span>Review candidates</span><span class="stat-icon">⇄</span></div><strong id="statEligible">0</strong><small>Not approved for transfer</small><div class="stat-decoration">⇄</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel inventory-panel"><div class="panel-heading"><div><h2>Expiry watchlist</h2><p>Stock that needs your attention</p></div><button class="text-btn" data-view="alerts">View all alerts →</button></div><div class="table-wrap"><table><thead><tr><th>MEDICINE / BATCH</th><th>QUANTITY</th><th>EXPIRY DATE</th><th>STATUS</th></tr></thead><tbody id="dashboardAlerts"></tbody></table></div><div class="empty-state hidden" id="dashboardEmpty"><span>✓</span><strong>All clear for now</strong><p>No medicine batches need an expiry review.</p></div></section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Manage your stock faster</p></div></div><button class="quick-action" data-go="inventory" data-add="true"><span class="quick-icon purple-bg">＋</span><span><strong>Add a medicine</strong><small>Record a new batch</small></span><b>→</b></button><button class="quick-action" data-view="alerts"><span class="quick-icon orange-bg">◷</span><span><strong>Review expiry alerts</strong><small>Check batches by date</small></span><b>→</b></button><button class="quick-action" data-view="redistribution"><span class="quick-icon teal-bg">⇄</span><span><strong>Review transfer candidates</strong><small>Prepare for authorized review</small></span><b>→</b></button><div class="safety-note"><span>ⓘ</span><p><strong>Safety first</strong><br>Expired, recalled or compromised stock must never be redistributed.</p></div></section>
+        </div>
+        <div class="bottom-grid"><section class="panel"><div class="panel-heading"><div><h2>Stock status</h2><p>Batch count by expiry status</p></div></div><div class="status-bars" id="statusBars"></div></section><section class="panel date-panel"><div class="date-orb">✚</div><div><span class="eyebrow purple">DAILY REMINDER</span><h2>Check before you transfer.</h2><p>Confirm packaging integrity, storage history, recall status and local regulations with an authorized pharmacist.</p></div></section></div>
+      </section>
+
+      <section class="view" id="view-inventory">
+        <div class="page-heading"><div><span class="eyebrow purple">STOCK MANAGEMENT</span><h1>Medicine inventory</h1><p>Track every medicine batch and its expiry date.</p></div><button class="btn btn-primary" id="addMedicineBtn">＋ Add medicine</button></div>
+        <section class="panel"><div class="toolbar"><div class="search-box"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Search medicine or batch..."></div><select id="inventoryFilter" aria-label="Filter inventory"><option value="all">All statuses</option><option value="safe">Not near expiry</option><option value="soon">Expiring soon</option><option value="expired">Expired</option></select></div><div class="table-wrap"><table><thead><tr><th>MEDICINE</th><th>BATCH ID</th><th>QUANTITY</th><th>EXPIRY DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="inventoryTable"></tbody></table></div><div class="empty-state hidden" id="inventoryEmpty"><span>▤</span><strong>No matching medicines</strong><p>Add a medicine batch or change your search.</p></div></section>
+      </section>
+
+      <section class="view" id="view-alerts">
+        <div class="page-heading"><div><span class="eyebrow purple">EXPIRY MONITOR</span><h1>Expiry alerts</h1><p>Prioritize batches by their remaining shelf life.</p></div><span class="refresh-label">● Updates from saved inventory</span></div>
+        <div class="alert-summary" id="alertSummary"></div>
+        <section class="panel"><div class="panel-heading"><div><h2>All expiry alerts</h2><p>Alert thresholds are calculated from today’s date.</p></div></div><div class="table-wrap"><table><thead><tr><th>MEDICINE / BATCH</th><th>QUANTITY</th><th>EXPIRY DATE</th><th>DAYS LEFT</th><th>PRIORITY</th></tr></thead><tbody id="alertsTable"></tbody></table></div><div class="empty-state hidden" id="alertsEmpty"><span>✓</span><strong>No expiry alerts</strong><p>There are no expired or soon-to-expire batches.</p></div></section>
+      </section>
+
+      <section class="view" id="view-redistribution">
+        <div class="page-heading"><div><span class="eyebrow purple">CONTROLLED STOCK REVIEW</span><h1>Redistribution review</h1><p>Identify non-expired stock for an authorized professional to assess.</p></div></div>
+        <div class="safety-banner"><span>⚕</span><div><strong>Important safety notice</strong><p>This tool only flags possible review candidates. It does not authorize medicine transfer. A qualified pharmacist / responsible authority must verify licensing, storage history, packaging, recalls, remaining shelf life and applicable rules before any transfer.</p></div></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Potential review candidates</h2><p>Expired batches are automatically excluded.</p></div></div><div class="table-wrap"><table><thead><tr><th>MEDICINE / BATCH</th><th>AVAILABLE QTY</th><th>EXPIRY DATE</th><th>REVIEW STATUS</th><th>ACTION</th></tr></thead><tbody id="redistributionTable"></tbody></table></div><div class="empty-state hidden" id="redistributionEmpty"><span>✓</span><strong>No candidates found</strong><p>Add a non-expired batch with available quantity to see it here.</p></div></section>
+        <section class="panel request-panel"><div class="panel-heading"><div><h2>Review requests</h2><p>Requests created in this demo workspace</p></div></div><div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>MEDICINE</th><th>QUANTITY</th><th>DESTINATION</th><th>STATUS</th></tr></thead><tbody id="requestsTable"></tbody></table></div><div class="empty-state hidden" id="requestsEmpty"><span>⇄</span><strong>No review requests yet</strong><p>Choose a candidate above to create a request.</p></div></section>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><span class="eyebrow purple">INVENTORY INSIGHTS</span><h1>Reports</h1><p>A quick summary of your current medicine stock.</p></div><button class="btn btn-primary" id="exportCsvBtn">↓ Export inventory CSV</button></div>
+        <div class="report-grid" id="reportCards"></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Batch register</h2><p>Current records stored in this browser</p></div></div><div class="table-wrap"><table><thead><tr><th>MEDICINE</th><th>BATCH</th><th>QUANTITY</th><th>EXPIRY</th><th>STATUS</th></tr></thead><tbody id="reportTable"></tbody></table></div></section>
+        <p class="report-footnote">Demo data is stored locally in this browser. It is not connected to the project database.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="medicineModal">
+    <form class="modal-card" id="medicineForm">
+      <div class="modal-heading"><div><span class="eyebrow purple">INVENTORY RECORD</span><h2 id="modalTitle">Add medicine batch</h2><p>Enter accurate details from the batch packaging.</p></div><button type="button" class="close-btn" data-close="medicineModal">×</button></div>
+      <input type="hidden" id="medicineId">
+      <div class="form-grid">
+        <div class="field full"><label for="medicineName">Medicine name *</label><input id="medicineName" required maxlength="80" placeholder="e.g. Paracetamol 500 mg"></div>
+        <div class="field"><label for="batchId">Batch ID *</label><input id="batchId" required maxlength="40" placeholder="e.g. PCM-2401"></div>
+        <div class="field"><label for="quantity">Quantity *</label><input id="quantity" type="number" min="1" step="1" required placeholder="e.g. 100"></div>
+        <div class="field"><label for="expiryDate">Expiry date *</label><input id="expiryDate" type="date" required></div>
+        <div class="field"><label for="location">Storage location</label><input id="location" maxlength="60" placeholder="e.g. Shelf A-02"></div>
+        <div class="field full"><label for="notes">Notes</label><textarea id="notes" rows="2" maxlength="250" placeholder="Optional batch notes"></textarea></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="medicineModal">Cancel</button><button type="submit" class="btn btn-primary">Save batch</button></div>
+      <p class="form-message" id="medicineMessage" role="status"></p>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="requestModal">
+    <form class="modal-card compact-modal" id="requestForm">
+      <div class="modal-heading"><div><span class="eyebrow purple">PROFESSIONAL REVIEW</span><h2>Request stock assessment</h2><p>This creates a review request only, not a transfer approval.</p></div><button type="button" class="close-btn" data-close="requestModal">×</button></div>
+      <input type="hidden" id="requestMedicineId">
+      <div class="field"><label for="requestQuantity">Quantity to assess</label><input id="requestQuantity" type="number" min="1" required></div>
+      <div class="field"><label for="destination">Proposed receiving organization / location</label><input id="destination" required maxlength="100" placeholder="Organization name or location"></div>
+      <div class="field"><label for="requestNotes">Notes for authorized reviewer</label><textarea id="requestNotes" rows="3" maxlength="250" placeholder="Optional context"></textarea></div>
+      <div class="safety-inline">⚕ Final suitability and transfer approval must be determined by an authorized professional.</div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="requestModal">Cancel</button><button type="submit" class="btn btn-primary">Submit for review</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

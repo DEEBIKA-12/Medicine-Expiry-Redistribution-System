@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5146c8">
+  <title>MediTrack | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">✚</span><span>MediTrack</span></div>
+      <div class="art-copy">
+        <span class="eyebrow">SMARTER MEDICINE MANAGEMENT</span>
+        <h1>Every dose matters.<br><em>Every day counts.</em></h1>
+        <p>Keep medicine stock visible, catch expiry dates early and make safer, more informed inventory decisions.</p>
+        <div class="art-pills"><span>✦ Smart expiry alerts</span><span>✦ Stock visibility</span><span>✦ Review-led redistribution</span></div>
+      </div>
+      <div class="art-illustration" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="medicine-bottle"><span>✚</span><i></i><i></i><i></i></div>
+        <div class="floating-pill pill-a"></div><div class="floating-pill pill-b"></div>
+        <div class="floating-cross">✚</div>
+      </div>
+      <div class="auth-foot">A clear view of your medicine inventory.</div>
+    </section>
+    <section class="auth-form-wrap">
+      <form class="auth-card" id="loginForm">
+        <div class="mobile-brand brand"><span class="brand-mark">✚</span><span>MediTrack</span></div>
+        <span class="eyebrow purple">WELCOME BACK</span>
+        <h2>Sign in to your workspace</h2>
+        <p class="muted">Enter your details to open the demo dashboard.</p>
+        <label for="email">Email address</label>
+        <div class="input-wrap"><span>✉</span><input id="email" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+        <label for="password">Password</label>
+        <div class="input-wrap"><span>♙</span><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="eye-btn" type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+        <div class="auth-row"><label class="check-label"><input type="checkbox" id="remember"> Remember on this device</label><span class="demo-tag">DEMO LOGIN</span></div>
+        <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        <p class="form-message" id="loginMessage" role="status"></p>
+        <div class="auth-note"><span>ⓘ</span> Demo mode: any valid email and non-empty password will open the frontend. Real authentication must be added by your backend team.</div>
+        <p class="copyright">© 2026 MediTrack · Medicine inventory workspace</p>
+      </form>
+    </section>
+  </main>
+  <script src="js/login.js"></script>
+</body>
+</html>
